@@ -1,0 +1,6 @@
+{
+  "name": "SHAN AI — Ultimate JARVIS Edition",
+  "description": "Futuristic AI operating system command centre featuring multi-model intelligence, voice control, web research grounding, task orchestration, memory management, and device readiness.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

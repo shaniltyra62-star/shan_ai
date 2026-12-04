@@ -1,0 +1,1 @@
+"""SHAN AI assistant core."""

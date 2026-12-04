@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, sans-serif;
+    --font-sans: 'Manrope', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #04070f;
+    color: #e2e8f0;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(6, 11, 25, 0.6);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.22);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.42);
+}
+
+/* Subtle JARVIS core animations (compositor-only: transform & opacity) */
+@keyframes shan-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shan-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes shan-core-breathe {
+  0%, 100% {
+    transform: scale(0.97);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+.shan-ring-cw {
+  animation: shan-spin-slow 26s linear infinite;
+}
+
+.shan-ring-ccw {
+  animation: shan-spin-reverse 18s linear infinite;
+}
+
+.shan-ring-fast {
+  animation: shan-spin-slow 6s linear infinite;
+}
+
+.shan-core-breathe {
+  animation: shan-core-breathe 4.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shan-ring-cw,
+  .shan-ring-ccw,
+  .shan-ring-fast,
+  .shan-core-breathe {
+    animation: none !important;
+  }
+}
+
+/* Glass panel surface */
+.shan-surface {
+  background: linear-gradient(180deg, rgba(13, 22, 43, 0.82) 0%, rgba(8, 14, 28, 0.9) 100%);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(56, 189, 248, 0.16);
+}
+
+.shan-surface-elevated {
+  background: linear-gradient(180deg, rgba(16, 28, 54, 0.88) 0%, rgba(10, 17, 34, 0.94) 100%);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  box-shadow: 0 0 28px rgba(0, 212, 255, 0.06);
+}
+
+.shan-grid-backdrop {
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.11), transparent 55%),
+    linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+}
