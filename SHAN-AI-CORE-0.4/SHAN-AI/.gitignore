@@ -1,0 +1,28 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node.js and build output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Local data, databases, logs, and model downloads
+backend/data/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.jsonl
+backend/models/
